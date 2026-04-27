@@ -2,8 +2,9 @@ import { useFieldsStore } from "../../users/store/adminStore";
 
 export const useSaveField = () => {
 const createField = useFieldsStore((state) => state.createField);
+const updateField = useFieldsStore((state) => state.updateField);
 
-    const saveField = async (data) => {
+    const saveField = async (data, fieldId) => {
         const formData = new FormData();
 
         formData.append("fieldName", data.fieldName);
@@ -16,7 +17,12 @@ const createField = useFieldsStore((state) => state.createField);
             formData.append("image", data.photo[0]);
         }
 
-        await createField(formData);
+        if(fieldId){
+            await updateField(fieldId, formData);
+        }else{
+            await createField(formData);
+        }
+
     }
 
     return { saveField }
